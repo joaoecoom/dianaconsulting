@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diana Consulting | B2B Marketing & Client Acquisition</title>
+  <meta
+    name="description"
+    content="Diana Consulting helps B2B companies build predictable pipelines through strategic marketing and client acquisition systems."
+  />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111932;
+      --accent: #4f8cff;
+      --accent-2: #70e0a6;
+      --text: #eaf0ff;
+      --muted: #b7c3e0;
+      --line: #223057;
+      --max-width: 1120px;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 10% -10%, #1a2860 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max-width));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: rgba(11, 16, 32, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .logo span {
+      color: var(--accent-2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .hero {
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 0.4rem;
+      align-items: center;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 2.8vw, 3.2rem);
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .cta-row {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.05rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #6a9fff);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--accent-2);
+    }
+
+    .section {
+      padding: 2.8rem 0;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      font-size: clamp(1.45rem, 1.8vw, 2rem);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .services h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .services ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1rem;
+      color: var(--muted);
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .step {
+      border-left: 2px solid var(--accent);
+    }
+
+    .step span {
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    blockquote {
+      margin: 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .author {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-style: normal;
+    }
+
+    .final-cta {
+      text-align: center;
+      padding: 3rem 1rem;
+      margin: 3rem 0 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(79, 140, 255, 0.12), rgba(112, 224, 166, 0.06));
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.2rem 0 2.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .services,
+      .process,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Diana <span>Consulting</span></a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">B2B Growth Partner</div>
+          <h1>Turn Your Expertise Into a Predictable B2B Client Pipeline</h1>
+          <p>
+            Diana Consulting helps service firms and consultancies attract better leads, shorten sales cycles,
+            and close higher-value contracts through strategic marketing and client acquisition systems.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">Book a Free Strategy Call</a>
+            <a class="btn btn-ghost" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <aside class="card">
+          <h3>What You Can Expect</h3>
+          <div class="metrics">
+            <div class="metric">
+              <strong>+35%</strong>
+              <span>Qualified leads in 90 days</span>
+            </div>
+            <div class="metric">
+              <strong>-28%</strong>
+              <span>Cost per acquisition</span>
+            </div>
+            <div class="metric">
+              <strong>2-3x</strong>
+              <span>Meeting-to-proposal conversion</span>
+            </div>
+            <div class="metric">
+              <strong>Clear</strong>
+              <span>Positioning and messaging</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Services Designed for B2B Decision-Makers</h2>
+        <p class="muted">
+          Every engagement is customized, but grounded in a practical framework that aligns marketing, outreach,
+          and sales conversations.
+        </p>
+        <div class="services">
+          <article class="card">
+            <h3>Positioning & Offer Strategy</h3>
+            <p class="muted">Clarify your market position so prospects instantly understand your value.</p>
+            <ul>
+              <li>ICP and market segment refinement</li>
+              <li>Messaging architecture</li>
+              <li>Offer packaging and pricing guidance</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Demand Generation</h3>
+            <p class="muted">Build a repeatable inbound and outbound system for qualified opportunities.</p>
+            <ul>
+              <li>LinkedIn and email lead generation flows</li>
+              <li>Lead magnet and funnel strategy</li>
+              <li>Campaign planning and optimization</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Sales Enablement</h3>
+            <p class="muted">Improve conversion with a clear process from first meeting to signed contract.</p>
+            <ul>
+              <li>Discovery call frameworks</li>
+              <li>Proposal and objection-handling playbooks</li>
+              <li>Pipeline KPI tracking and reporting</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="container">
+        <h2>A Simple 4-Step Growth Process</h2>
+        <div class="process">
+          <article class="card step">
+            <span>Step 1</span>
+            <h3>Audit</h3>
+            <p class="muted">Analyze your current funnel, messaging, channels, and sales conversion bottlenecks.</p>
+          </article>
+          <article class="card step">
+            <span>Step 2</span>
+            <h3>Strategy</h3>
+            <p class="muted">Define a focused acquisition plan with clear targets, priorities, and channel mix.</p>
+          </article>
+          <article class="card step">
+            <span>Step 3</span>
+            <h3>Execution</h3>
+            <p class="muted">Launch campaigns and outreach systems with weekly optimization cycles.</p>
+          </article>
+          <article class="card step">
+            <span>Step 4</span>
+            <h3>Scale</h3>
+            <p class="muted">Standardize what works and create a reliable growth engine for your next revenue stage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="container">
+        <h2>What Clients Say</h2>
+        <div class="testimonials">
+          <article class="card">
+            <blockquote>
+              "In less than 4 months, we doubled the number of qualified sales calls. Diana helped us fix our message
+              and target exactly the right accounts."
+            </blockquote>
+            <p class="author">- Head of Growth, B2B SaaS Company</p>
+          </article>
+          <article class="card">
+            <blockquote>
+              "Our pipeline was inconsistent before. Now we have a clear acquisition routine and better close rates.
+              The work was strategic, practical, and measurable."
+            </blockquote>
+            <p class="author">- Managing Partner, Professional Services Firm</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="final-cta">
+        <h2>Ready to Build a Stronger B2B Client Acquisition System?</h2>
+        <p class="muted">Book a free 30-minute strategy call and receive a practical growth roadmap tailored to your business.</p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href="mailto:hello@dianaconsulting.com?subject=Free%20B2B%20Strategy%20Call">
+            Contact Diana Consulting
+          </a>
+          <a class="btn btn-ghost" href="tel:+351000000000">Call Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Diana Consulting - B2B Marketing & Client Acquisition Consultancy
+    </div>
+  </footer>
+</body>
+</html>
